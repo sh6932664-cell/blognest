@@ -16,21 +16,48 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+BlogNest 📝
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+A full-stack blogging platform built with Next.js, TypeScript, SQLite, and Better Auth.
 
-## Learn More
+Features
 
-To learn more about Next.js, take a look at the following resources:
+- User registration and login
+- Secure authentication with Better Auth
+- Create and publish articles
+- Explore published articles
+- Edit and delete articles
+- SQLite database integration
+- Responsive UI with Tailwind CSS
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Frontend: Next.js, React, TypeScript, Tailwind CSS
+- Backend: Next.js Route Handlers, REST APIs
+- Database: SQLite
+- Authentication: Better Auth
+- UI: shadcn/ui
 
-## Deploy on Vercel
+Getting Started
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Clone the repository:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+git clone https://github.com/sh6932664-cell/blognest.git
+cd blognest
+npm install
+
+Configure your environment variables in ".env" according to your local setup.
+
+Run the development server:
+
+npm run dev -- --webpack
+
+Open http://localhost:3000 in your browser.
+
+Project Status
+
+Actively developing and improving BlogNest.
+
+Author
+
+GitHub: https://github.com/sh6932664-cell
