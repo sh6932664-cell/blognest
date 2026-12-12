@@ -23,7 +23,7 @@ export default function Home() {
 
         <div className=" *:rounded-lg flex justify-evenly mt-20">
           <Link className="bg-blue-900 p-4" href="/">Get Started</Link>
-          <Link className="border border-green-100 p-4" href="#blog">Create Blog</Link>
+          <Link className="border border-green-100 p-4" href="/create">Create Blog</Link>
         </div>
       </section>
        </main>

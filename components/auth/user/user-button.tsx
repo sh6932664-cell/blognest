@@ -217,17 +217,13 @@ export function UserButton({
               ))
             )}
 
-            <DropdownMenuSeparator />
-
-            <DropdownMenuItem
-              render={
-                <Link href={`${basePaths.auth}/${viewPaths.auth.signOut}`} />
-              }
-            >
-              <LogOut className="text-muted-foreground" />
-
-              {localization.auth.signOut}
-            </DropdownMenuItem>
+    <DropdownMenuItem
+       onClick={() => authClient.signOut({
+       callbackURL: "/",
+     })}>
+          <LogOut />
+       {localization.auth.signOut}
+    </DropdownMenuItem>
           </>
         ) : (
           <>

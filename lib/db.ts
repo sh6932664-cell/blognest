@@ -1,4 +1,3 @@
-
 import { DatabaseSync } from "node:sqlite";
 import { join } from "node:path";
 

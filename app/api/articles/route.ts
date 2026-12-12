@@ -38,11 +38,11 @@ export async function POST(request: Request) {
   const { title, content, category } = data;
 
   // 3. Validate the article fields
-  if (
-    typeof title !== "string" || !title.trim() ||
-    typeof content !== "string" || !content.trim() ||
-    typeof category !== "string" || !category.trim()
-  ) {
+  
+    if ( typeof title !== "string" || !title.trim() ||
+         typeof content !== "string" || !content.trim() ||
+         typeof category !== "string" || !category.trim()
+     ) {
     return Response.json(
       { success: false, message: "All fields are required" },
       { status: 400 }

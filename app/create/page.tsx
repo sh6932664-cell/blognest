@@ -1,74 +1,16 @@
-"use client";
-import {useState, useEffect} from "react";
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import CreateArticles from "@/components/create-Articles/page";
 
+export default async function CreatePage() {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
 
-type CreateProps = {
-  title: string;
-  content: string;
-  setTitle: (value: string) => void;
-  setCont: (value: string) => void;
-  Id : number;
-  editId: number | null;
-};
-
- export default function CreateArticles({
-    title,
-    content,
-    setTitle,  
-    setCont,
-    editId,
-    }: CreateProps) {
-
-   // const [editId, setEditId] = useState<number | null>(null);
-    // const [title, setTitle] = useState<string>("");
-    // const [content, setCont] = useState<string>("");
-
-  async function saveArticles() {
-     const request = await fetch('/api/articles', {
-       method : "POST",
-       headers : { "Content-Type" : "Application/json", },
-       body : JSON.stringify({
-          title,
-          content, 
-          category : "Technology",
-       }),
-     });
-
-    const data = await request.json();
-    console.log(data);
-    if (data.success) {
-       //setEditId(id);
-       setTitle("");
-       setCont("");
-    }
+  if (!session) {
+    redirect("/auth/sign-in?callbackURL=/create");
   }
-  
-  return (
-     <main className="min-h-screen bg-slate-900 text-white p-6">
-    <form onSubmit={(e) => {e.preventDefault();
-                            console.log("React form submitted");
-      if(!title.trim() || content.trim()) return;
-      
-      saveArticles();  
-  }} 
-      className="flex flex-col rounded-lg border border-orange-500 p-5 mt-20">
-     <label>Title</label>
-      <input className="border border-orange-400 rounded-sm " 
-        type="text" 
-        name="title"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}/>
-       <br />
-     <label>Content</label>
-      <textarea className="border border-orange-400 rounded-sm " 
-        name="content"
-        value={content}
-        onChange={(e) => setCont(e.target.value)}/>
-       <br />
-   <button className="border" type="submit">
-      {editId !== null ? "Edit Article" : "Publish Article"}
-   </button>    
-    </form>
-    </main>
-  );
+
+  return <CreateArticles />;
 }

@@ -23,6 +23,7 @@ export const articles = sqliteTable("articles", {
   title: text("title").notNull(),
   content: text("content").notNull(),
 
+  
   authorId: integer("author_id")
     .notNull()
     .references(() => users.id),
